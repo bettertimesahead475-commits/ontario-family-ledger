@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Crimson Pro", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+
+  --color-ink: #0c0f14;
+  --color-ink-2: #141820;
+  --color-ink-3: #1c2230;
+  --color-ink-4: #243040;
+  --color-gold: #c9922a;
+  --color-gold-lt: #e8bc50;
+  --color-cream: #f5f0e8;
+  --color-cream-2: #ede6d8;
+  --color-txt: #e8e4dc;
+  --color-txt-2: #a8a49c;
+  --color-txt-3: #a8a49c;
+}
+
+@layer utilities {
+  .optimize-gpu {
+    backface-visibility: hidden;
+    transform: translateZ(0);
+    will-change: transform, opacity;
+  }
+  .content-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 500px;
+  }
+}
+
+:root {
+  --ink: #0c0f14;
+  --ink2: #141820;
+  --ink3: #1c2230;
+  --ink4: #243040;
+  --gold: #c9922a;
+  --gold-lt: #e8bc50;
+  --gold-dim: rgba(201, 146, 42, 0.12);
+  --gold-glow: rgba(232, 188, 80, 0.18);
+  --cream: #f5f0e8;
+  --cream2: #ede6d8;
+  --txt: #e8e4dc;
+  --txt2: #a8a49c;
+  --txt3: #a8a49c;
+  --red: #c94040;
+  --red-lt: #e86060;
+  --green: #3a8c5a;
+  --green-lt: #4aad70;
+  --border: rgba(255, 255, 255, 0.07);
+  --border2: rgba(255, 255, 255, 0.12);
+}
+
+@layer base {
+  body {
+    @apply bg-ink text-txt font-sans antialiased;
+    line-height: 1.6;
+  }
+}
+
+@layer utilities {
+  .hero-gradient {
+    background: radial-gradient(ellipse 900px 600px at 50% -10%, rgba(201, 146, 42, 0.18), transparent),
+                radial-gradient(ellipse 600px 400px at 80% 80%, rgba(201, 146, 42, 0.08), transparent);
+  }
+  .glow-gradient {
+    background: radial-gradient(ellipse 600px 200px at 50% 0, var(--gold-glow), transparent);
+  }
+}
